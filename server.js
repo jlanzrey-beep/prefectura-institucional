@@ -31,7 +31,9 @@ function auth(req, res, next) {
 }
 function allow(...roles) { return (req,res,next) => roles.includes(req.user.role) ? next() : res.status(403).json({error: 'No tienes permiso para esta acción.'}); }
 function orgScope(req, res, next) {
-  const organizationId = req.user.role === 'global_admin' ? req.params.organizationId || req.body.organizationId : req.user.organizationId;
+  const organizationId = req.user.role === 'global_admin'
+    ? req.params.organizationId || req.body?.organizationId || req.query?.organizationId
+    : req.user.organizationId;
   if (!organizationId) return res.status(400).json({error: 'Institución requerida.'});
   req.organizationId = organizationId; next();
 }
