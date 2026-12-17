@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: prefectura-institucional
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: prefectura-institucional-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+databases:
+  - name: prefectura-institucional-db
+    databaseName: prefectura_institucional
+    user: prefectura_admin
+    plan: basic_256mb
